@@ -295,7 +295,7 @@
 Summary: Library providing a simple virtualization API
 Name: libvirt
 Version: 12.0.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OFL-1.1
 URL: https://libvirt.org/
 
@@ -2697,7 +2697,7 @@ exit 0
 
 
 %changelog
-* Thu Jan 15 2026 Daniel P. Berrangé <berrange@redhat.com> - 12.0.0-4
+* Wed Sep 30 2026 Daniel P. Berrangé <berrange@redhat.com> - 12.0.0-5
 - Backport fix for systemtap probes (rhbz#2432568)
 
 * Mon Jan 26 2026 Richard W.M. Jones <rjones@redhat.com> - 12.0.0-3
