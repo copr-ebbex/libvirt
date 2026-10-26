@@ -297,7 +297,7 @@
 Summary: Library providing a simple virtualization API
 Name: libvirt
 Version: 12.6.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OFL-1.1
 URL: https://libvirt.org/
 
@@ -305,6 +305,11 @@ URL: https://libvirt.org/
     %define mainturl stable_updates/
 %endif
 Source: https://download.libvirt.org/%{?mainturl}libvirt-%{version}.tar.xz
+
+# CVE-2026-18917 (bz #2520165)
+Patch: 0001-remote-Fix-integer-overflow-in-RPC-handler-for-virNo.patch
+# Fix ceph pool start (bz #2529178)
+Patch: 0001-replace-rbd-option-auth_supported-with-auth_-_requir.patch
 
 %if %{with_libvirtd}
 Requires: libvirt-daemon = %{version}-%{release}
@@ -2716,6 +2721,10 @@ exit 0
 %endif
 
 %changelog
+* Mon Oct 26 2026 Cole Robinson <crobinso@redhat.com> - 12.6.0-4
+- CVE-2026-18917 (bz #2520165)
+- Fix ceph pool start (bz #2529178)
+
 * Thu Sep 24 2026 Sandro Mani <manisandro@gmail.com> - 12.6.0-3
 - Rebuild (mingw-libxml2)
 
