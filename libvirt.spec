@@ -297,7 +297,7 @@
 Summary: Library providing a simple virtualization API
 Name: libvirt
 Version: 12.10.0
-Release: 7%{?dist}
+Release: 7.1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OFL-1.1
 URL: https://libvirt.org/
 
@@ -306,6 +306,8 @@ URL: https://libvirt.org/
 %endif
 Source: https://download.libvirt.org/%{?mainturl}libvirt-%{version}.tar.xz
 Patch: 0001-src-fix-permissions-on-dnsmasq-hosts-files.patch
+# Keep connection counts across net-update --live (rhbz#1332758)
+Patch: 0001-conf-Keep-connection-counts-when-updating-a-live-net.patch
 
 %if %{with_libvirtd}
 Requires: libvirt-daemon = %{version}-%{release}
@@ -2746,6 +2748,9 @@ exit 0
 
 
 %changelog
+* Sun Dec 27 2026 Erik Berg <fedora@slipsprogrammor.no> - 12.10.0-7.1
+- Keep connection counts across net-update --live (rhbz#1332758)
+
 * Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 12.10.0-7
 - Rebuild for wireshark (second time)
 
