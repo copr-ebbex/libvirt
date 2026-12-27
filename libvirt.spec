@@ -297,7 +297,7 @@
 Summary: Library providing a simple virtualization API
 Name: libvirt
 Version: 12.6.0
-Release: 4%{?dist}
+Release: 4.1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OFL-1.1
 URL: https://libvirt.org/
 
@@ -310,6 +310,8 @@ Source: https://download.libvirt.org/%{?mainturl}libvirt-%{version}.tar.xz
 Patch: 0001-remote-Fix-integer-overflow-in-RPC-handler-for-virNo.patch
 # Fix ceph pool start (bz #2529178)
 Patch: 0001-replace-rbd-option-auth_supported-with-auth_-_requir.patch
+# Keep connection counts across net-update --live (rhbz#1332758)
+Patch: 0001-conf-Keep-connection-counts-when-updating-a-live-net.patch
 
 %if %{with_libvirtd}
 Requires: libvirt-daemon = %{version}-%{release}
@@ -2721,6 +2723,9 @@ exit 0
 %endif
 
 %changelog
+* Sun Dec 27 2026 Erik Berg <fedora@slipsprogrammor.no> - 12.6.0-4.1
+- Keep connection counts across net-update --live (rhbz#1332758)
+
 * Mon Oct 26 2026 Cole Robinson <crobinso@redhat.com> - 12.6.0-4
 - CVE-2026-18917 (bz #2520165)
 - Fix ceph pool start (bz #2529178)
